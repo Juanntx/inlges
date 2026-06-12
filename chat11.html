@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerTools Chat</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+	height:100vh;
+	margin:0;
+	background:linear-gradient(135deg,#001f3f,#004080,#0080ff);
+	background-size:400% 400%;
+	animation:bgMove 10s infinite alternate;
+	color:#000; /* texto en modo claro: negro */
+}
+
+@keyframes bgMove{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+.chat-container{
+	position:fixed;
+	top:0;
+	left:0;
+	width:100%;
+	height:100vh;
+	background:rgba(255,255,255,0.95);
+	border-radius:0;
+	overflow:hidden;
+	display:flex;
+	flex-direction:column;
+}
+
+.header{
+background:#004080;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.header h1{
+font-size:32px;
+}
+
+.chat-area{
+	flex:1;
+	padding:20px;
+	overflow-y:auto;
+	background:#eef5ff;
+}
+
+.message.user{
+	background:#ff4d4d;
+	color:inherit;
+}
+
+.message.bot{
+	background:#007bff;
+	color:inherit;
+}
+
+.row{
+display:flex;
+align-items:flex-end;
+margin:20px 0;
+}
+
+.row.right{
+justify-content:flex-end;
+}
+
+.avatar{
+font-size:55px;
+margin:0 10px;
+}
+
+.message{
+max-width:60%;
+padding:15px;
+border-radius:20px;
+font-size:16px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+ color:inherit;
+}
+
+.left .message{
+background:white;
+}
+
+.right .message{
+background:#007bff;
+color:white;
+}
+
+/* removed message entrance animation per request */
+
+.footer{
+	padding:10px 15px;
+	background:white;
+	text-align:center;
+}
+
+.back{
+display:inline-block;
+padding:12px 25px;
+background:#004080;
+color:white;
+text-decoration:none;
+border-radius:30px;
+transition:.3s;
+font-weight:bold;
+}
+
+.back:hover{
+background:#0066cc;
+transform:scale(1.05);
+}
+
+.toggle-btn{
+	display:inline-block;
+	padding:8px 14px;
+	margin-left:10px;
+	background:#222;
+	color:white;
+	border-radius:20px;
+	border:none;
+	cursor:pointer;
+}
+
+body.dark{
+	background:linear-gradient(135deg,#000428,#002f4b);
+	color:#fff; /* texto en modo oscuro: blanco */
+}
+
+body.dark .chat-container{
+	background:rgba(20,20,20,0.95);
+}
+
+body.dark .header{
+	background:#001f3f;
+}
+
+body.dark .chat-area{
+	background:#071428;
+	color:#dbe9ff;
+}
+
+body.dark .left .message{
+	background:#1b1b1b;
+	color:#e6eefc;
+}
+
+body.dark .tool-title{
+	color:#9ecbff;
+}
+
+.tool-title{
+text-align:center;
+font-size:22px;
+font-weight:bold;
+color:#004080;
+padding:15px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+
+<div class="header">
+<h1>⚡ PowerTools Assistant ⚡</h1>
+<p>Electrical Tool Conversation</p>
+</div>
+
+<!-- Botón para alternar modo oscuro -->
+<div style="text-align:center; padding:8px 0;">
+	<button id="darkToggle" class="toggle-btn">Oscuro</button>
+</div>
+
+<!-- Imagen superior que muestra lo que se está haciendo -->
+<div style="width:100%;text-align:center;padding:10px 0;">
+	<img id="projectImg" src="https://source.unsplash.com/1200x160/?toolbox" alt="Tool Box - Caja de Herramientas" style="width:100%;max-height:160px;object-fit:cover;border-radius:12px;">
+</div>
+
+<!-- Etiquetas de participantes -->
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 20px;">
+	<div style="display:flex;align-items:center;gap:10px;"><div style="font-size:36px;">👤</div><div style="font-weight:bold;">Persona</div></div>
+	<div style="display:flex;align-items:center;gap:10px;"><div style="font-weight:bold;">Worker / Engineer</div><div style="font-size:36px;">🧑‍🔧 👨‍🔧</div></div>
+</div>
+
+<div class="tool-title">
+🧰 Tool Box - Caja de Herramientas
+</div>
+
+<div class="chat-area" id="chatArea">
+	<!-- Mensajes automáticos aparecerán aquí -->
+</div>
+
+<div class="footer">
+	<div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;">
+		<a href="pricipal.html" class="back" style="background:#004080;">⬅ Volver al inicio</a>
+	</div>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+	var toggle = document.getElementById('darkToggle');
+	if(toggle){
+		toggle.addEventListener('click', function(){
+			document.body.classList.toggle('dark');
+			if(document.body.classList.contains('dark')){
+				toggle.textContent = 'Claro';
+			} else {
+				toggle.textContent = 'Oscuro';
+			}
+		});
+	}
+	// Leer parámetro ?tool= y actualizar título e imagen superior
+	try{
+		var params = new URLSearchParams(window.location.search);
+		var tool = params.get('tool');
+		if(tool){
+			var decoded = decodeURIComponent(tool);
+			var titleEl = document.querySelector('.tool-title');
+			if(titleEl) titleEl.textContent = '🔧 ' + decoded;
+			var img = document.getElementById('projectImg');
+			if(img){
+				var q = encodeURIComponent(decoded.replace(/\s+/g,','));
+				img.src = 'https://source.unsplash.com/1200x160/?' + q;
+				img.alt = decoded;
+			}
+		}
+	}catch(e){/* ignore */}
+});
+</script>
+
+<script>
+// Lógica de envío y respuestas automáticas alternadas
+document.addEventListener('DOMContentLoaded', function(){
+	var chatArea = document.getElementById('chatArea');
+	var personaMsgs = [
+		'Do you sell this tool?',
+		'What is the price?',
+		'Is it new?',
+		'Does it have a warranty?',
+		'Is it easy to use?',
+		'Is it portable?',
+		'Can it handle heavy work?',
+		'Does it include accessories?',
+		'Can I return it?',
+		'I want to buy it.'
+	];
+	var workerMsgs = [
+		'Yes, we sell it.',
+		'The price is $20.',
+		'It is new and boxed.',
+		'We offer a one year warranty.',
+		'It is simple to use.',
+		'It is portable and light.',
+		'It can handle normal work.',
+		'It includes basic accessories.',
+		'You can return within 14 days.',
+		'Great — I will prepare it for you.'
+	];
+
+	var personaIndex = 0;
+	var workerIndex = 0;
+	var turn = 0; // 0 persona, 1 worker
+	var totalMessages = 0; // contador total de burbujas mostradas
+
+	// Paletas de colores para las burbujas
+	var icePalettes = [
+		'linear-gradient(135deg,#e6f7ff,#cfeefd)',
+		'linear-gradient(135deg,#dff6ff,#bfefff)',
+		'linear-gradient(135deg,#e0f2ff,#bfe8ff)',
+		'linear-gradient(135deg,#cfefff,#b7e7ff)'
+	];
+
+	// Paletas para worker: tonos azul y celeste (mejor contraste con texto blanco)
+	var bluePalettes = [
+		'linear-gradient(135deg,#1f6fb8,#4da6ff)', // azul oscuro -> celeste
+		'linear-gradient(135deg,#2b87d9,#8fd6ff)',
+		'linear-gradient(135deg,#1666b2,#67b8ff)'
+	];
+
+	var blueTextColors = [
+		'#ffffff',
+		'#000000',
+		'#ffffff'
+	];
+
+	function appendAutoMessage(text, side, avatar){
+		var row = document.createElement('div');
+		row.className = 'row ' + (side === 'right' ? 'right' : 'left');
+
+		if(side === 'left'){
+			var avatarEl = document.createElement('div');
+			avatarEl.className = 'avatar';
+			avatarEl.textContent = avatar || '👤';
+			row.appendChild(avatarEl);
+		}
+
+		var msg = document.createElement('div');
+		msg.className = 'message ' + (side === 'right' ? 'bot' : 'user');
+		msg.textContent = text;
+		// asignar paleta según el lado: persona = icePalettes, worker = greenPalettes
+		if(side === 'left'){
+			var pIndex = personaIndex % icePalettes.length;
+			var palette = icePalettes[pIndex];
+			msg.style.background = palette;
+			msg.style.color = '#000'; // texto negro sobre paletas hielo
+		} else {
+			var wIndex = workerIndex % bluePalettes.length;
+			var palette = bluePalettes[wIndex];
+			msg.style.background = palette;
+			// escoger color de texto según la paleta para buen contraste
+			msg.style.color = blueTextColors[wIndex] || '#fff';
+		}
+		row.appendChild(msg);
+
+		if(side === 'right'){
+			var avatarR = document.createElement('div');
+			avatarR.className = 'avatar';
+			avatarR.textContent = avatar || '🧑‍🔧';
+			row.appendChild(avatarR);
+		}
+
+		chatArea.appendChild(row);
+		chatArea.scrollTop = chatArea.scrollHeight;
+	}
+
+	function startAutoConversation(){
+		// cada 2 segundos aparece el siguiente mensaje alternando lados
+		var intervalId = setInterval(function(){
+			if(totalMessages >= 20){
+				clearInterval(intervalId);
+				return;
+			}
+
+			if(turn === 0){
+				var txt = personaMsgs[personaIndex % personaMsgs.length];
+				appendAutoMessage(txt, 'left', '👤');
+				personaIndex++;
+				turn = 1;
+			} else {
+				var txt = workerMsgs[workerIndex % workerMsgs.length];
+				// alternar avatar entre worker y engineer
+				var avatar = (workerIndex % 2 === 0) ? '🧑‍🔧' : '👨‍🔧';
+				appendAutoMessage(txt, 'right', avatar);
+				workerIndex++;
+				turn = 0;
+			}
+
+			totalMessages++;
+			if(totalMessages >= 20){
+				clearInterval(intervalId);
+			}
+		}, 2000);
+	}
+
+	startAutoConversation();
+});
+</script>
+
+</body>
+</html>

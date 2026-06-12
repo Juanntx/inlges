@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerTools Electric</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    transition:0.5s;
+}
+
+header{
+    background:#004080;
+    color:white;
+    text-align:center;
+    padding:20px;
+    transition:0.5s;
+}
+
+header h1{
+    font-size:40px;
+}
+
+.controls{
+    text-align:center;
+    padding:15px;
+}
+
+.controls button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    transition:0.5s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 15px 25px rgba(0,0,0,0.3);
+}
+
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.english{
+    font-weight:bold;
+    color:#004080;
+    margin-top:10px;
+    font-size:18px;
+}
+
+.spanish{
+    color:#555;
+    margin-bottom:10px;
+}
+
+.btn-chat{
+    display:inline-block;
+    padding:10px 20px;
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    border-radius:30px;
+    font-weight:bold;
+    animation:pulse 2s infinite;
+    transition:0.4s;
+}
+
+.btn-chat:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #00c6ff;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.dark .card{
+    background:#222;
+}
+
+.dark .english{
+    color:#4da6ff;
+}
+
+.dark .spanish{
+    color:#ddd;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+    <h1>⚡ PowerTools Electric ⚡</h1>
+    <p>Professional Electrical Tools Store</p>
+</header>
+
+<div class="controls">
+    <button onclick="darkMode()">🌙 Dark Mode</button>
+    <button onclick="changeColor('#004080')">Blue</button>
+    <button onclick="changeColor('green')">Green</button>
+    <button onclick="changeColor('red')">Red</button>
+    <button onclick="changeColor('purple')">Purple</button>
+    <button onclick="changeColor('orange')">Orange</button>
+</div>
+
+<div class="container">
+
+<!-- Cards for chat1..chat20 -->
+<div class="card">
+<a href="chat1.html"><img src="https://source.unsplash.com/220x150/?drill" alt="Drill"></a>
+<div class="english">Drill</div>
+<div class="spanish">Taladro</div>
+<a href="chat1.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat2.html"><img src="https://source.unsplash.com/220x150/?hammer" alt="Hammer"></a>
+<div class="english">Hammer</div>
+<div class="spanish">Martillo</div>
+<a href="chat2.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat3.html"><img src="https://source.unsplash.com/220x150/?pliers" alt="Pliers"></a>
+<div class="english">Pliers</div>
+<div class="spanish">Alicates</div>
+<a href="chat3.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat4.html"><img src="https://source.unsplash.com/220x150/?screwdriver" alt="Screwdriver"></a>
+<div class="english">Screwdriver</div>
+<div class="spanish">Destornillador</div>
+<a href="chat4.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat5.html"><img src="https://source.unsplash.com/220x150/?wrench" alt="Wrench"></a>
+<div class="english">Wrench</div>
+<div class="spanish">Llave Inglesa</div>
+<a href="chat5.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat6.html"><img src="https://source.unsplash.com/220x150/?multimeter" alt="Multimeter"></a>
+<div class="english">Multimeter</div>
+<div class="spanish">Multímetro</div>
+<a href="chat6.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat7.html"><img src="https://source.unsplash.com/220x150/?wirecutter" alt="Wire Cutter"></a>
+<div class="english">Wire Cutter</div>
+<div class="spanish">Cortador de Cable</div>
+<a href="chat7.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat8.html"><img src="https://source.unsplash.com/220x150/?voltage,tester" alt="Voltage Tester"></a>
+<div class="english">Voltage Tester</div>
+<div class="spanish">Probador de Voltaje</div>
+<a href="chat8.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat9.html"><img src="https://source.unsplash.com/220x150/?electric,saw" alt="Electric Saw"></a>
+<div class="english">Electric Saw</div>
+<div class="spanish">Sierra Eléctrica</div>
+<a href="chat9.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat10.html"><img src="https://source.unsplash.com/220x150/?angle,grinder" alt="Angle Grinder"></a>
+<div class="english">Angle Grinder</div>
+<div class="spanish">Amoladora</div>
+<a href="chat10.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat11.html"><img src="https://source.unsplash.com/220x150/?toolbox" alt="Tool Box"></a>
+<div class="english">Tool Box</div>
+<div class="spanish">Caja de Herramientas</div>
+<a href="chat11.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat12.html"><img src="https://source.unsplash.com/220x150/?measuring,tape" alt="Measuring Tape"></a>
+<div class="english">Measuring Tape</div>
+<div class="spanish">Cinta Métrica</div>
+<a href="chat12.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat13.html"><img src="https://source.unsplash.com/220x150/?ladder" alt="Ladder"></a>
+<div class="english">Ladder</div>
+<div class="spanish">Escalera</div>
+<a href="chat13.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat14.html"><img src="https://source.unsplash.com/220x150/?safety,helmet" alt="Safety Helmet"></a>
+<div class="english">Safety Helmet</div>
+<div class="spanish">Casco de Seguridad</div>
+<a href="chat14.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat15.html"><img src="https://source.unsplash.com/220x150/?safety,gloves" alt="Safety Gloves"></a>
+<div class="english">Safety Gloves</div>
+<div class="spanish">Guantes de Seguridad</div>
+<a href="chat15.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat16.html"><img src="https://source.unsplash.com/220x150/?cable,reel" alt="Cable Reel"></a>
+<div class="english">Cable Reel</div>
+<div class="spanish">Carrete de Cable</div>
+<a href="chat16.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat17.html"><img src="https://source.unsplash.com/220x150/?fuse" alt="Fuse"></a>
+<div class="english">Fuse</div>
+<div class="spanish">Fusible</div>
+<a href="chat17.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat18.html"><img src="https://source.unsplash.com/220x150/?circuit,breaker" alt="Circuit Breaker"></a>
+<div class="english">Circuit Breaker</div>
+<div class="spanish">Interruptor Automático</div>
+<a href="chat18.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat19.html"><img src="https://source.unsplash.com/220x150/?extension,cord" alt="Extension Cord"></a>
+<div class="english">Extension Cord</div>
+<div class="spanish">Cable de Extensión</div>
+<a href="chat19.html" class="btn-chat">Open Chat</a>
+</div>
+
+<div class="card">
+<a href="chat20.html"><img src="https://source.unsplash.com/220x150/?work,light" alt="Work Light"></a>
+<div class="english">Work Light</div>
+<div class="spanish">Lámpara de Trabajo</div>
+<a href="chat20.html" class="btn-chat">Open Chat</a>
+</div>
+
+</div>
+
+<footer>
+    <h3>⚡ PowerTools Electric 2026 ⚡</h3>
+</footer>
+
+<script>
+function darkMode(){
+    document.body.classList.toggle("dark");
+}
+
+function changeColor(color){
+    document.getElementById("header").style.background=color;
+}
+</script>
+
+</body>
+</html>
